@@ -160,7 +160,7 @@ a:hover {
 .links {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 6px;
   flex-wrap: wrap;
 }
 
@@ -2204,4 +2204,117 @@ section[id] {
 :root.dark .form-group textarea.input-error {
   border-color: #f87171;
   box-shadow: 0 0 0 4px rgba(248, 113, 113, 0.16);
+}
+
+/* ========================================
+   Teaching
+   ======================================== */
+.teaching-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.course-card,
+.office-hours-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.course-code {
+  align-self: flex-start;
+  padding: 3px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: rgba(30, 58, 138, 0.08);
+  color: var(--primary);
+  border: 1px solid rgba(30, 58, 138, 0.25);
+  margin-bottom: 6px;
+}
+
+:root.dark .course-code {
+  background: rgba(164, 131, 245, 0.14);
+  color: #c9b8f9;
+  border-color: rgba(164, 131, 245, 0.4);
+}
+
+.course-card h3,
+.office-hours-card h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.course-name-ar {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin: 0;
+  text-align: left;
+}
+
+.course-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: auto 0 0;
+  padding-top: 8px;
+}
+
+.office-hours-card {
+  background: linear-gradient(120deg, rgba(30, 58, 138, 0.06), rgba(30, 58, 138, 0.02)), var(--card);
+}
+
+:root.dark .office-hours-card {
+  background: linear-gradient(120deg, rgba(164, 131, 245, 0.12), rgba(164, 131, 245, 0.04)), var(--card);
+}
+
+.office-hours-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary);
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+:root.dark .office-hours-icon {
+  color: #16112b;
+}
+
+.office-hours-days {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0;
+}
+
+.office-hours-time {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 968px) {
+  .teaching-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .office-hours-card {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .teaching-grid {
+    grid-template-columns: 1fr;
+  }
 }
