@@ -2396,3 +2396,7 @@ section[id] {
   margin: 0;
   font-style: italic;
 }
+
+.materials-group + .materials-group {
+  margin-top: 12px;
+}

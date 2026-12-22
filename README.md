@@ -82,7 +82,8 @@ Edit `data/announcements.json` to post news for students and fellow researchers.
 - Announcements from the last 14 days automatically get a pulsing NEW badge
 
 ### Course materials
-Course files appear as download links under each course card in the Teaching section.
+Course files appear as download links under each course card in the Teaching section,
+grouped into Theory materials and Lab materials.
 Everything you add here is public: anyone can download it.
 
 1. Upload the file into the course's folder on GitHub: open `materials/3372` (Object-Oriented
@@ -92,12 +93,15 @@ Everything you add here is public: anyone can download it.
 
 ```json
 [
-  { "course": "3372", "title": "Week 1 - Introduction", "link": "materials/3372/Week 1 - Introduction.pdf" },
-  { "course": "3534", "title": "Course page on Blackboard", "link": "https://example.edu/course/3534" }
+  { "course": "3372", "section": "theory", "title": "Lecture 1 - Introduction", "link": "materials/3372/Lecture 1 - Introduction.pdf" },
+  { "course": "3372", "section": "lab", "title": "Week 1 Lab: Eclipse setup", "link": "materials/3372/CCS3372_Lab_Week01_Handout.pdf" },
+  { "course": "3534", "section": "theory", "title": "Course page on Blackboard", "link": "https://example.edu/course/3534" }
 ]
 ```
 
 - `course` is the course number, matching the card it should appear under
+- `section` is `"theory"` or `"lab"`, which puts the file under Theory materials or Lab materials
+  (an entry without one appears under Other materials)
 - `link` is the uploaded file's path (spaces in file names are fine) or a full `https://` web address
 - `title` is optional; without it the file name is shown
 - Separate entries with commas, and no comma after the last one

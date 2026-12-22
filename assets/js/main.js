@@ -464,35 +464,51 @@ const loadCourseMaterials = async () => {
     console.error('Error loading course materials:', error);
   }
 
+  const renderItem = (item) => {
+    const link = item.link.trim();
+    const external = isExternal(link);
+    // Encode spaces etc. in local file names, but leave full URLs as written
+    const href = external ? link : link.split('/').map(seg => encodeURIComponent(safeDecode(seg))).join('/');
+    return `
+      <li>
+        <a href="${esc(href)}" target="_blank" rel="noopener">
+          ${external ? linkIcon : fileIcon}
+          <span class="material-title">${esc(item.title || titleFromLink(link))}</span>
+          <span class="material-type">${esc(typeLabel(link))}</span>
+        </a>
+      </li>`;
+  };
+
+  const SECTION_ALIASES = {
+    theory: 'theory', lecture: 'theory', lectures: 'theory',
+    lab: 'lab', labs: 'lab', practical: 'lab'
+  };
+  const sectionOf = (item) => SECTION_ALIASES[String(item.section || '').trim().toLowerCase()] || 'other';
+
   containers.forEach(container => {
     const course = container.dataset.course;
     const entries = items.filter(item =>
       item && String(item.course) === course && typeof item.link === 'string' && item.link.trim()
     );
 
-    if (entries.length === 0) {
-      container.innerHTML = '<p class="materials-empty">Course materials will be posted here.</p>';
-      return;
-    }
+    const groups = [
+      { key: 'theory', label: 'Theory materials' },
+      { key: 'lab', label: 'Lab materials' },
+      { key: 'other', label: 'Other materials' }
+    ];
 
-    container.innerHTML = `
-      <h4 class="materials-heading">Course materials</h4>
-      <ul class="materials-list">
-        ${entries.map(item => {
-          const link = item.link.trim();
-          const external = isExternal(link);
-          // Encode spaces etc. in local file names, but leave full URLs as written
-          const href = external ? link : link.split('/').map(seg => encodeURIComponent(safeDecode(seg))).join('/');
-          return `
-            <li>
-              <a href="${esc(href)}" target="_blank" rel="noopener">
-                ${external ? linkIcon : fileIcon}
-                <span class="material-title">${esc(item.title || titleFromLink(link))}</span>
-                <span class="material-type">${esc(typeLabel(link))}</span>
-              </a>
-            </li>`;
-        }).join('')}
-      </ul>`;
+    container.innerHTML = groups.map(group => {
+      const groupItems = entries.filter(item => sectionOf(item) === group.key);
+      // "Other" only appears when an entry has a missing or unrecognised section
+      if (group.key === 'other' && groupItems.length === 0) return '';
+      return `
+        <div class="materials-group">
+          <h4 class="materials-heading">${group.label}</h4>
+          ${groupItems.length
+            ? `<ul class="materials-list">${groupItems.map(renderItem).join('')}</ul>`
+            : '<p class="materials-empty">Will be posted here.</p>'}
+        </div>`;
+    }).join('');
   });
 };
 
