@@ -102,6 +102,8 @@ Everything you add here is public: anyone can download it.
 - `course` is the course number, matching the card it should appear under
 - `section` is `"theory"` or `"lab"`, which puts the file under Theory materials or Lab materials
   (an entry without one appears under Other materials)
+- The DevOps card (3534) has no lab sections, so it hides the empty Lab materials group; it
+  appears again as soon as a `"lab"` entry is added for that course
 - `link` is the uploaded file's path (spaces in file names are fine) or a full `https://` web address
 - `title` is optional; without it the file name is shown
 - Separate entries with commas, and no comma after the last one

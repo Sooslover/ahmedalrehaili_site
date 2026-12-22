@@ -497,10 +497,13 @@ const loadCourseMaterials = async () => {
       { key: 'other', label: 'Other materials' }
     ];
 
+    // Groups listed in data-sections show even while empty; any group that has
+    // entries always shows, so a file is never hidden by this setting
+    const alwaysShown = (container.dataset.sections || 'theory lab').split(/[\s,]+/);
+
     container.innerHTML = groups.map(group => {
       const groupItems = entries.filter(item => sectionOf(item) === group.key);
-      // "Other" only appears when an entry has a missing or unrecognised section
-      if (group.key === 'other' && groupItems.length === 0) return '';
+      if (groupItems.length === 0 && !alwaysShown.includes(group.key)) return '';
       return `
         <div class="materials-group">
           <h4 class="materials-heading">${group.label}</h4>
