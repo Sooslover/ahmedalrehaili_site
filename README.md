@@ -81,6 +81,28 @@ Edit `data/announcements.json` to post news for students and fellow researchers.
 - `pinned: true` keeps an announcement at the top
 - Announcements from the last 14 days automatically get a pulsing NEW badge
 
+### Course materials
+Course files appear as download links under each course card in the Teaching section.
+Everything you add here is public: anyone can download it.
+
+1. Upload the file into the course's folder on GitHub: open `materials/3372` (Object-Oriented
+   Programming) or `materials/3534` (DevOps and System Administration), then
+   **Add file → Upload files**. The GitHub website accepts files up to 25 MB.
+2. Add one entry for it to `data/materials.json`:
+
+```json
+[
+  { "course": "3372", "title": "Week 1 - Introduction", "link": "materials/3372/Week 1 - Introduction.pdf" },
+  { "course": "3534", "title": "Course page on Blackboard", "link": "https://example.edu/course/3534" }
+]
+```
+
+- `course` is the course number, matching the card it should appear under
+- `link` is the uploaded file's path (spaces in file names are fine) or a full `https://` web address
+- `title` is optional; without it the file name is shown
+- Separate entries with commas, and no comma after the last one
+- Files appear in the order they are listed
+
 ### Publications
 Edit `data/publications.json` with new publications following the existing format.
 
