@@ -424,6 +424,79 @@ const loadAnnouncements = async () => {
 };
 
 // ========================================
+// Course Materials
+// ========================================
+const loadCourseMaterials = async () => {
+  const containers = document.querySelectorAll('.course-materials[data-course]');
+  if (containers.length === 0) return;
+
+  const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+  }[c]));
+
+  const fileIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline></svg>`;
+  const linkIcon = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>`;
+
+  const isExternal = (link) => /^https?:\/\//i.test(link);
+
+  const safeDecode = (s) => {
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  };
+
+  // "materials/3372/Week_1 - Intro.pdf" -> "Week 1 - Intro"
+  const titleFromLink = (link) => {
+    const name = safeDecode(link.split(/[?#]/)[0].split('/').pop() || link);
+    return name.replace(/\.[a-z0-9]+$/i, '').replace(/_+/g, ' ').replace(/\s+/g, ' ').trim() || link;
+  };
+
+  const typeLabel = (link) => {
+    const ext = (link.split(/[?#]/)[0].match(/\.([a-z0-9]+)$/i) || [])[1];
+    if (ext && ext.length <= 5) return ext.toUpperCase();
+    return isExternal(link) ? 'LINK' : 'FILE';
+  };
+
+  let items = [];
+  try {
+    const response = await fetch('data/materials.json');
+    const data = await response.json();
+    if (Array.isArray(data)) items = data;
+  } catch (error) {
+    console.error('Error loading course materials:', error);
+  }
+
+  containers.forEach(container => {
+    const course = container.dataset.course;
+    const entries = items.filter(item =>
+      item && String(item.course) === course && typeof item.link === 'string' && item.link.trim()
+    );
+
+    if (entries.length === 0) {
+      container.innerHTML = '<p class="materials-empty">Course materials will be posted here.</p>';
+      return;
+    }
+
+    container.innerHTML = `
+      <h4 class="materials-heading">Course materials</h4>
+      <ul class="materials-list">
+        ${entries.map(item => {
+          const link = item.link.trim();
+          const external = isExternal(link);
+          // Encode spaces etc. in local file names, but leave full URLs as written
+          const href = external ? link : link.split('/').map(seg => encodeURIComponent(safeDecode(seg))).join('/');
+          return `
+            <li>
+              <a href="${esc(href)}" target="_blank" rel="noopener">
+                ${external ? linkIcon : fileIcon}
+                <span class="material-title">${esc(item.title || titleFromLink(link))}</span>
+                <span class="material-type">${esc(typeLabel(link))}</span>
+              </a>
+            </li>`;
+        }).join('')}
+      </ul>`;
+  });
+};
+
+// ========================================
 // Publication Spotlight (flip card)
 // ========================================
 const initPublicationSpotlight = (items) => {
@@ -738,6 +811,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initCardAnimations();
   loadMetrics();
   loadAnnouncements();
+  loadCourseMaterials();
   loadPublications();
   initContactForm();
   initCardGlow();
