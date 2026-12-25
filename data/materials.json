@@ -1,3 +1,4 @@
 [
-  { "course": "3372", "section": "lab", "title": "Week 1 Lab: Eclipse setup", "link": "materials/3372/CCS3372_Lab_Week01_Handout.pdf" }
+  { "course": "3372", "section": "lab", "title": "Week 1 Lab: Eclipse setup", "link": "materials/3372/CCS3372_Lab_Week01_Handout.pdf" },
+  { "course": "3372", "section": "lab", "title": "Week 2 Lab: Elementary Java Programming & Logic", "link": "materials/3372/CCS3372_Lab_Week02_Handout.pdf" }
 ]
