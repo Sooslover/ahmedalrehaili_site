@@ -1,4 +1,5 @@
 [
   { "course": "3372", "section": "lab", "title": "Week 1 Lab: Eclipse setup", "link": "materials/3372/CCS3372_Lab_Week01_Handout.pdf" },
-  { "course": "3372", "section": "lab", "title": "Week 2 Lab: Elementary Java Programming & Logic", "link": "materials/3372/CCS3372_Lab_Week02_Handout.pdf" }
+  { "course": "3372", "section": "lab", "title": "Week 2 Lab: Elementary Java Programming & Logic", "link": "materials/3372/CCS3372_Lab_Week02_Handout.pdf" },
+  { "course": "3534", "section": "theory", "title": "Week 1: Foundations of DevOps", "link": "materials/3534/CIT3534_W01_Foundations_of_DevOps.pdf" }
 ]
