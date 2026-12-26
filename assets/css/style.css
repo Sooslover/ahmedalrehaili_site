@@ -799,43 +799,6 @@ a:hover {
   border-color: var(--primary);
 }
 
-/* Glassmorphism profile card (novapay hero-card style) */
-.profile-card {
-  padding: 20px;
-  position: relative;
-  background: linear-gradient(120deg, rgba(30, 58, 138, 0.08), rgba(30, 58, 138, 0.04));
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-:root.dark .profile-card {
-  background: linear-gradient(120deg, rgba(203, 191, 255, 0.11), rgba(203, 191, 255, 0.06));
-  border-color: #ffffff;
-}
-
-.profile-image {
-  width: 150px;
-  height: 150px;
-  display: block;
-  border-radius: 50%;
-  box-shadow: var(--shadow-md);
-  transition: all 0.3s ease;
-  position: relative;
-  z-index: 1;
-  background: var(--card);
-  object-fit: cover;
-  margin: 0 auto;
-}
-
-.profile-card:hover .profile-image {
-  box-shadow: var(--shadow-xl);
-  transform: scale(1.05);
-}
-
 .content-card h3 {
   margin: 0 0 10px;
   font-size: 18px;
@@ -857,10 +820,6 @@ a:hover {
 /* ========================================
    KPI Cards
    ======================================== */
-.kpi-grid {
-  margin-top: 16px;
-}
-
 .kpi {
   display: flex;
   flex-direction: column;
